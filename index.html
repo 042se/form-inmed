@@ -164,20 +164,40 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
 .gdoc .rmh{width:100%;border-collapse:collapse;margin-bottom:8px}.gdoc .rmh td{border:1px solid #000;padding:4px 6px;vertical-align:middle}
 .gdoc .blk.nob{padding:1px 0}
 .gdoc.letter{font-size:12px;line-height:1.5;width:627px}
+
+#bPatient{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff}
+#bPatient small{color:var(--mut);font-weight:400}
+#ppanel{max-width:1100px;margin:0 auto 10px;padding:12px 16px}
+.pp-top{display:flex;gap:8px}.pp-top input{flex:1}
+#pList{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto}
+.prow{display:flex;gap:6px;align-items:stretch}
+.popen{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
+.popen small{color:var(--mut);font-size:11.5px}.popen:hover{border-color:var(--teal)}
+.prow.on .popen{border-color:var(--teal);background:var(--teal-l)}
+#repBar{padding:12px 16px}
+.rb-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.rb-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.rb-sp{flex:1}
+.rchip{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit;font-weight:600;font-size:13px;line-height:1.2}
+.rchip small{font-weight:400;color:var(--mut);font-size:11px}
+.rchip.t-initial{border-left:3px solid #1f9e99}.rchip.t-daily{border-left:3px solid #e0a11e}.rchip.t-final{border-left:3px solid #6b5bd6}
+.rchip.on{background:var(--teal);color:#fff;border-color:var(--teal)}.rchip.on small{color:#e6f5f4}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="topin">
+    <button class="btn fsw" id="bPatient" title="Pilih / tambah pasien">👤 Pasien ▾</button>
     <button class="btn fsw" id="bForms" title="Ganti form">☰ Ganti form ▾</button>
     <div class="brand"><span id="brandTitle">Initial Medical Report</span><small><span id="brandCode">RM.15.Rev 00</span> · tersimpan otomatis di browser ini</small></div>
     <button class="btn" id="bNew" title="Kosongkan form">Form baru</button>
-    <button class="btn" id="bSave" title="Simpan semua isian + lampiran ke file .json">Simpan draft</button>
+    <button class="btn" id="bSave" title="Simpan semua form & laporan pasien aktif ke satu file .json">Simpan draft</button>
     <button class="btn" id="bLoad" title="Buka laporan DOCX/PDF yang dibuat dari form ini, atau draft .json">Buka laporan</button>
     <button class="btn" id="bPrint">Cetak</button>
     <button class="btn pri" id="bDocx">Unduh DOCX</button>
     <input type="file" id="fLoad" accept=".docx,.pdf,.json" hidden>
   </div>
+  <div id="ppanel" style="display:none"><div class="pp-top"><input type="text" id="pSearch" placeholder="Cari nama / No. RM…"><button type="button" class="btn pri" id="pNew">+ Pasien baru</button></div>
+    <div class="hint" style="margin:6px 0 8px">Semua form & laporan tersimpan per pasien di browser ini. "Simpan draft" menyimpan satu file berisi seluruh data pasien aktif.</div><div id="pList"></div></div>
   <div id="fpanel" style="display:none"></div>
   <nav class="tabs" id="navImr">
     <a href="#s1">1. Identitas Pasien</a><a href="#s2">2. Payor & Benefit</a><a href="#s3">3. Anamnesis</a>
@@ -188,6 +208,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
 </header>
 
 <main id="viewImr">
+<div id="repBar" class="card"></div>
 <div id="contBar" class="card" style="display:none;background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 18px;margin-bottom:16px">
   <div style="font-weight:600;margin-bottom:8px" id="contMsg"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -209,7 +230,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
   </div>
 </section>
 
-<section class="card" id="s1"><h2><span class="n">1</span>Identity Patient</h2>
+<section class="card" id="s1"><h2><span class="n">1</span>Patient Identity</h2>
   <div class="grid">
     <label class="f">a. Name<input type="text" name="name"></label>
     <label class="f">b. Date of Birth<input type="date" name="dob" id="dob"></label>
@@ -535,8 +556,8 @@ function save(){clearTimeout(saveT);saveT=setTimeout(()=>{
   catch(e){try{localStorage.setItem(STORE_KEY,JSON.stringify({f:getData(),s:{...state,att:{lab:[],rad:[]},sig:null}}))}catch(_){}
     if(!save._warned){save._warned=1;toast('Lampiran terlalu besar untuk simpan otomatis — gunakan "Simpan draft".')}}
 },400)}
-frm.addEventListener('input',save);
-$('#dob').max=todayISO();frm.addEventListener('change',e=>{if(e.target.name==='reportType')updateTitle()});$('#dob').addEventListener('input',updateAge);$('#dob').addEventListener('change',updateAge);frm.addEventListener('change',save);
+frm.addEventListener('input',()=>save());
+$('#dob').max=todayISO();frm.addEventListener('change',e=>{if(e.target.name==='reportType')updateTitle()});$('#dob').addEventListener('input',updateAge);$('#dob').addEventListener('change',updateAge);frm.addEventListener('change',()=>save());
 function restore(obj){
   frm.reset();
   if(obj?.f)setData(obj.f);
@@ -547,14 +568,31 @@ function restore(obj){
   if(!frm.querySelector('input[name=reportType]:checked'))frm.querySelector('input[name=reportType]').checked=true;
   updateTitle();
 }
-try{const raw=localStorage.getItem(STORE_KEY);if(raw)restore(JSON.parse(raw));else restore(null)}catch(e){restore(null)}
+restore(null);
 
 IMR.new=()=>{if(!confirm('Kosongkan semua isian dan lampiran? (Simpan draft dulu jika perlu)'))return;
   try{localStorage.removeItem(STORE_KEY)}catch(e){} restore(null);window.scrollTo(0,0);toast('Form dikosongkan')};
 function fileBase(){const n=(getData().name||'PASIEN').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');return reportTitle().replace(/ /g,'_')+'_'+(n||'PASIEN')}
 function reportTitle(){return (frm.querySelector('input[name=reportType]:checked')||{}).value||'INITIAL MEDICAL REPORT'}
 function updateTitle(){const r=reportTitle();$('#brandTitle').textContent=r.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());document.title='Form '+$('#brandTitle').textContent}
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function download(blob,name){
+  let url;try{url=URL.createObjectURL(blob)}catch(e){url=null}
+  try{if(!url)throw new Error('nourl');const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove()},1500);setTimeout(()=>URL.revokeObjectURL(url),60000);return}
+  catch(e){console.warn('download fallback',e)}
+  showDownloadDialog(blob,name,url);
+}
+function showDownloadDialog(blob,name,url){
+  let d=document.getElementById('dlDlg');if(d)d.remove();
+  d=document.createElement('div');d.id='dlDlg';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99';
+  d.innerHTML=`<div style="background:#fff;border-radius:12px;padding:20px 22px;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.25)">
+    <div style="font-weight:700;margin-bottom:8px">File siap diunduh</div>
+    <div style="font-size:13px;color:#5f7473;margin-bottom:14px">Browser ini menahan unduhan otomatis. Klik tombol di bawah. Jika tetap tidak bisa, buka file form ini langsung di Chrome / Edge / Safari (bukan di jendela pratinjau aplikasi).</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" id="dlX">Tutup</button><a class="btn pri" id="dlA" style="text-decoration:none">Unduh ${esc(name)}</a></div></div>`;
+  document.body.appendChild(d);
+  const a=d.querySelector('#dlA');
+  if(url){a.href=url;a.download=name}else{const r=new FileReader();r.onload=()=>{a.href=r.result;a.download=name};r.readAsDataURL(blob)}
+  a.onclick=()=>setTimeout(()=>d.remove(),500);d.querySelector('#dlX').onclick=()=>d.remove();
+}
 IMR.save=()=>{download(new Blob([packData()],{type:'application/json'}),fileBase()+'.json');toast('Draft disimpan')};
 $('#bLoad').onclick=()=>$('#fLoad').click();
 const DATA_FILE='imr-form-data.json', DATA_REL='http://schemas.inmedika.local/imr/form-data';
@@ -631,7 +669,7 @@ function buildDocHTML(){
     ['j. Treatment Class',d.treatClass,'j. Booster Limit',d.booster],['k. First Payor',d.firstPayor,'','']];
   const out=[];
   out.push(`<div class="ttl blk">${esc(reportTitle())}</div>`);
-  out.push(B(`<tr><td colspan="2" class="sec">1. Identity Patient</td><td colspan="2" class="sec">2. Payor and Benefit Information</td></tr>`+
+  out.push(B(`<tr><td colspan="2" class="sec">1. Patient Identity</td><td colspan="2" class="sec">2. Payor and Benefit Information</td></tr>`+
     idRows.map(r=>`<tr>${L(r[0],r[1])}${r[2]?L(r[2],r[3]):'<td colspan="2"></td>'}</tr>`).join('')));
   out.push(B(`<tr><td colspan="4" class="sec">3. Medical Information</td></tr>`));
   out.push(full(`<div class="b">S (Subjective):</div>${pre(d.subjective)}
@@ -718,7 +756,7 @@ async function makeDocx(){
   const full=(children)=>new TableRow({children:[cell(children,{columnSpan:4})]});
   const half=(a,b)=>new TableRow({children:[cell(a,{columnSpan:2}),cell(b,{columnSpan:2})]});
   const rows=[];
-  rows.push(new TableRow({children:[sec('1. Identity Patient',2),sec('2. Payor and Benefit Information',2)]}));
+  rows.push(new TableRow({children:[sec('1. Patient Identity',2),sec('2. Payor and Benefit Information',2)]}));
   const idRows=[['a. Name',d.name,'a. Payor',d.payor],['b. Date of Birth',dobText(d.dob),'b. Corporate Code',d.corpCode],['c. Address',d.address,'c. Policy No',d.policyNo],
     ['d. Medical Record No.',d.mrn,'d. Plan',d.plan],['e. Gender',d.gender,'e. Type',d.ptype],['f. Nationality',d.nationality,'f. Membership',d.membership],
     ['g. Card Number',d.card,'g. Policy Status',d.policyStatus],['h. Member ID',d.memberId,'h. Client',d.client],['i. Status',d.status,'i. Currency',d.currency],
@@ -810,8 +848,8 @@ async function makeDocx(){
 
 async function withBusy(fn,label){
   const b=$('#busy');b.textContent=label;b.style.display='flex';
-  try{await new Promise(r=>setTimeout(r,30));await fn();toast('Selesai — file diunduh')}
-  catch(e){console.error(e);toast('Gagal membuat dokumen: '+(e.message||e))}
+  try{await new Promise(r=>setTimeout(r,30));await fn();if(!document.getElementById('dlDlg'))toast('Selesai — file diunduh')}
+  catch(e){console.error(e);const m=String(e&&e.message||e);toast(/claude|sandbox|not allowed|permission/i.test(m)?'Unduhan diblokir oleh jendela pratinjau. Buka file form di browser (Chrome/Edge) lalu coba lagi.':'Gagal membuat dokumen: '+m)}
   finally{b.style.display='none'}
 }
 IMR.print=()=>{$('#docHost').innerHTML=buildDocHTML();setTimeout(()=>{window.print();$('#docHost').innerHTML=''},300)};
@@ -1300,11 +1338,7 @@ function patientCard(f){
   const age=gEl('input',{type:'text',id:'gAge',readonly:'',tabindex:'-1',placeholder:'Usia otomatis',style:'background:var(--teal-l);color:var(--teal-d);font-weight:600'});g.append(fld('Usia (otomatis)',age));
   g.append(fld('Alamat',pi('alamat')));if(f.alergi)g.append(fld('Alergi',pi('alergi')));
   c.append(g);
-  const r=gEl('div',{style:'margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center'});
-  const fromImr=gEl('button',{type:'button',class:'btn sm'},'Ambil dari Medical Report');fromImr.title='Salin nama, No. RM, jenis kelamin, tanggal lahir & alamat dari form Medical Report';
-  fromImr.onclick=()=>{const d=getData();Object.assign(P,{nama:d.name||P.nama,rm:d.mrn||P.rm,jk:d.gender==='Male'?'L':d.gender==='Female'?'P':P.jk,dob:d.dob||P.dob,alamat:d.address||P.alamat});gSave();renderGen();toast('Identitas disalin dari Medical Report')};
-  const clr=gEl('button',{type:'button',class:'btn sm del'},'Kosongkan identitas pasien');clr.onclick=()=>{if(confirm('Kosongkan identitas pasien? (dipakai bersama di semua form asesmen)')){GEN.P={};gSave();renderGen()}};
-  r.append(fromImr,clr,gEl('span',{class:'hint',style:'margin:0'},'Identitas dipakai bersama di semua form (kecuali Medical Report).'));c.append(r);
+  c.append(gEl('div',{class:'hint',style:'margin:10px 0 0'},'Identitas ini milik pasien aktif dan otomatis dipakai di semua form, termasuk Medical Report. Ganti pasien lewat tombol 👤 di kiri atas.'));
   return c;
 }
 function renderGen(){
@@ -1527,7 +1561,7 @@ function setForm(fid,opts={}){
   CUR=fid;try{localStorage.setItem(GCUR,fid)}catch(e){}
   const imr=fid==='imr';$('#viewImr').style.display=imr?'':'none';$('#navImr').style.display=imr?'':'none';$('#viewGen').style.display=imr?'none':'';$('#navGen').style.display=imr?'none':'';
   document.querySelectorAll('#fpanel [data-fid]').forEach(b=>b.classList.toggle('on',b.dataset.fid===fid));
-  if(imr){updateTitle();$('#brandCode').textContent='RM.15.Rev 00'}
+  if(imr){if(typeof PT!=='undefined'&&PT)imrApplyP();updateTitle();$('#brandCode').textContent='RM.15.Rev 00'}
   else{GEN.fid=fid;GEN.v=opts.data||gLoadLocal(fid)||gDefaults(FMAP[fid]);renderGen()}
   if(!opts.keepScroll)window.scrollTo(0,0);
 }
@@ -1556,11 +1590,182 @@ function genLoadPacked(o,fname){
   $('#viewGen').prepend(bar);toast('Laporan dimuat');
 }
 
+/* ===================== PATIENTS (one record per patient, all forms) ===================== */
+const IDB={db:null,mem:new Map(),
+  open(){return new Promise(res=>{try{const r=indexedDB.open('rsform-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('patients',{keyPath:'id'});
+    r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
+  tx(mode){return this.db.transaction('patients',mode).objectStore('patients')},
+  req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async all(){if(!this.db)return[...this.mem.values()];return this.req(this.tx('readonly').getAll())},
+  async get(id){if(!this.db)return this.mem.get(id)||null;return (await this.req(this.tx('readonly').get(id)))||null},
+  async put(rec){if(!this.db){this.mem.set(rec.id,rec);return}return this.req(this.tx('readwrite').put(rec))},
+  async del(id){if(!this.db){this.mem.delete(id);return}return this.req(this.tx('readwrite').delete(id))},
+};
+let PT=null, PIDX=[];
+const PCUR='rsp-cur';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const RT_SHORT={'INITIAL MEDICAL REPORT':'Initial','DAILY MEDICAL REPORT':'Daily','FINAL MEDICAL REPORT':'Final'};
+function newReport(type,f,s){return{id:uid(),type,date:todayISO(),f,s,upd:Date.now()}}
+function newPatient(P={}){const r=newReport('INITIAL MEDICAL REPORT',null,null);return{id:uid(),P,imr:{reports:[r],cur:r.id},gen:{},upd:Date.now(),created:Date.now()}}
+function idxOf(rec){return{id:rec.id,nama:rec.P?.nama||'',rm:rec.P?.rm||'',upd:rec.upd,n:(rec.imr?.reports||[]).length,forms:Object.keys(rec.gen||{}).length}}
+function curRep(){return PT?.imr.reports.find(r=>r.id===PT.imr.cur)||null}
+const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
+
+/* ---- persistence ---- */
+let ptT=null;
+function ptPersist(){clearTimeout(ptT);ptT=setTimeout(ptFlush,350)}
+async function ptFlush(){clearTimeout(ptT);ptT=null;if(!PT)return;PT.upd=Date.now();
+  try{await IDB.put(PT)}catch(e){if(!ptFlush._w){ptFlush._w=1;toast('Gagal menyimpan otomatis ('+(e.name||e)+'). Gunakan "Simpan draft".')}}
+  const i=PIDX.findIndex(x=>x.id===PT.id),x=idxOf(PT);if(i<0)PIDX.push(x);else PIDX[i]=x;
+  try{localStorage.setItem(PCUR,PT.id)}catch(e){}updatePatientBtn()}
+/* IMR hooks (called from the Medical Report code) */
+const IMR_P={name:'nama',mrn:'rm',address:'alamat'};
+function imrPersist(){if(!PT)return;const rep=curRep();if(!rep)return;
+  const d=getData();rep.f=d;rep.s=clone(state);rep.type=reportTitle();rep.date=d.signDate||rep.date;rep.upd=Date.now();
+  for(const[k,p]of Object.entries(IMR_P))PT.P[p]=d[k];PT.P.dob=d.dob;PT.P.jk=d.gender==='Male'?'L':d.gender==='Female'?'P':PT.P.jk;
+  ptPersist();renderRepBar()}
+function imrApplyP(){if(!PT)return;const P=PT.P;
+  for(const[k,p]of Object.entries(IMR_P))if(frm[k])frm[k].value=P[p]||'';
+  frm.dob.value=P.dob||'';frm.gender.value=P.jk==='L'?'Male':P.jk==='P'?'Female':'';updateAge()}
+function imrLoadReport(id){const rep=PT.imr.reports.find(r=>r.id===id)||PT.imr.reports[PT.imr.reports.length-1];PT.imr.cur=rep.id;
+  restore(rep.f?{f:rep.f,s:rep.s}:null);
+  if(!rep.f){const r=frm.querySelector(`input[name=reportType][value="${rep.type}"]`);if(r)r.checked=true;frm.signDate.value=rep.date||todayISO();updateTitle()}
+  imrApplyP();$('#contBar').style.display='none';renderRepBar()}
+
+/* ---- report history bar (Initial / Daily / Final) ---- */
+function sortedReps(){const order={'INITIAL MEDICAL REPORT':0,'DAILY MEDICAL REPORT':1,'FINAL MEDICAL REPORT':2};
+  return [...PT.imr.reports].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||order[a.type]-order[b.type]||(a.upd-b.upd))}
+function renderRepBar(){
+  const bar=$('#repBar');if(!bar||!PT)return;const reps=sortedReps();let dn=0;
+  const chips=reps.map(r=>{const t=RT_SHORT[r.type]||'Report';if(t==='Daily')dn++;
+    const d=r.date?new Date(r.date+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'';
+    return `<button type="button" class="rchip${r.id===PT.imr.cur?' on':''} t-${t.toLowerCase()}" data-rid="${r.id}">${t}${t==='Daily'?' #'+dn:''}<small>${d}</small></button>`}).join('');
+  const hasFinal=reps.some(r=>r.type==='FINAL MEDICAL REPORT');
+  bar.innerHTML=`<div class="rb-h"><b>Riwayat laporan pasien ini</b><span class="hint" style="margin:0">Laporan baru otomatis diisi dari data paling baru — tinggal ubah yang berubah.</span></div>
+   <div class="rb-row">${chips}<span class="rb-sp"></span>
+   <button type="button" class="btn sm pri" id="rbDaily">+ Daily hari ini</button>
+   <button type="button" class="btn sm" id="rbFinal"${hasFinal?' title="Sudah ada Final"':''}>+ Final</button>
+   ${reps.length>1?'<button type="button" class="btn sm del" id="rbDel">Hapus laporan ini</button>':''}</div>`;
+  bar.querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>{if(b.dataset.rid===PT.imr.cur)return;imrPersist();imrLoadReport(b.dataset.rid);window.scrollTo({top:0})});
+  $('#rbDaily').onclick=()=>addReport('DAILY MEDICAL REPORT');
+  $('#rbFinal').onclick=()=>addReport('FINAL MEDICAL REPORT');
+  const del=$('#rbDel');if(del)del.onclick=()=>{const r=curRep();if(!confirm(`Hapus ${RT_SHORT[r.type]} (${fmtDate(r.date)}) dari riwayat pasien ini?`))return;
+    PT.imr.reports=PT.imr.reports.filter(x=>x.id!==r.id);const last=sortedReps().pop();imrLoadReport(last.id);ptPersist();toast('Laporan dihapus')};
+}
+function addReport(type){
+  imrPersist();const today=todayISO();
+  if(type==='DAILY MEDICAL REPORT'&&PT.imr.reports.some(r=>r.type===type&&r.date===today)&&!confirm('Sudah ada Daily untuk hari ini. Buat satu lagi?'))return;
+  if(type==='FINAL MEDICAL REPORT'&&PT.imr.reports.some(r=>r.type===type)&&!confirm('Pasien ini sudah punya Final Medical Report. Buat satu lagi?'))return;
+  const src=[...PT.imr.reports].sort((a,b)=>b.upd-a.upd)[0];
+  const f=clone(src.f)||{};f.reportType=type;f.signDate=today;
+  const rep=newReport(type,f,clone(src.s));PT.imr.reports.push(rep);imrLoadReport(rep.id);imrPersist();
+  window.scrollTo({top:0});
+  $('#contMsg').textContent=`${RT_SHORT[type]} Medical Report baru dibuat, diisi dari ${RT_SHORT[src.type]} (${fmtDate(src.date)}). Perbarui yang berubah — misalnya keluhan, tanda vital, terapi — lalu unduh.`;
+  $('#contBar').style.display='block';$('#contBar').querySelectorAll('[data-rt]').forEach(b=>b.style.display='none');
+  toast(RT_SHORT[type]+' Medical Report dibuat');
+}
+
+/* ---- patient switching ---- */
+function updatePatientBtn(){const b=$('#bPatient');if(!b||!PT)return;const n=PT.P.nama||'(tanpa nama)';b.innerHTML=`👤 <span>${esc(n)}</span>${PT.P.rm?` <small>${esc(PT.P.rm)}</small>`:''} ▾`}
+async function switchPatient(rec,opts={}){
+  if(PT&&ptT)await ptFlush();
+  PT=rec;PT.gen=PT.gen||{};PT.P=PT.P||{};if(!PT.imr?.reports?.length)PT.imr={reports:[newReport('INITIAL MEDICAL REPORT',null,null)]};
+  if(!PT.imr.reports.some(r=>r.id===PT.imr.cur))PT.imr.cur=sortedReps().pop().id;
+  GEN.P=PT.P;imrLoadReport(PT.imr.cur);
+  if(!PIDX.some(x=>x.id===PT.id))PIDX.push(idxOf(PT));
+  try{localStorage.setItem(PCUR,PT.id)}catch(e){}updatePatientBtn();
+  if(!opts.noForm)setForm(CUR,{keepScroll:true});
+}
+function renderPPanel(){
+  const p=$('#ppanel');const q=($('#pSearch')?.value||'').toLowerCase();
+  const list=[...PIDX].sort((a,b)=>b.upd-a.upd).filter(x=>!q||(x.nama+' '+x.rm).toLowerCase().includes(q));
+  const box=$('#pList');box.innerHTML=list.length?list.map(x=>`<div class="prow${x.id===PT?.id?' on':''}"><button type="button" class="popen" data-pid="${x.id}"><b>${esc(x.nama||'(tanpa nama)')}</b><small>${x.rm?'RM '+esc(x.rm)+' · ':''}${x.n} laporan medis${x.forms?' · '+x.forms+' form lain':''} · diubah ${new Date(x.upd).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</small></button><button type="button" class="btn sm del" data-del="${x.id}" title="Hapus dari browser ini">🗑</button></div>`).join(''):'<div class="hint">Tidak ada pasien yang cocok.</div>';
+  box.querySelectorAll('[data-pid]').forEach(b=>b.onclick=async()=>{togglePPanel(false);if(b.dataset.pid===PT?.id)return;const rec=await IDB.get(b.dataset.pid);if(rec){await switchPatient(rec);toast('Pasien: '+(rec.P.nama||'(tanpa nama)'))}});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=PIDX.find(y=>y.id===b.dataset.del);
+    if(!confirm(`Hapus semua data "${x.nama||'(tanpa nama)'}" dari browser ini? Ini tidak bisa dibatalkan.\nSimpan draft dulu jika masih diperlukan.`))return;
+    await IDB.del(x.id);PIDX=PIDX.filter(y=>y.id!==x.id);
+    if(x.id===PT.id){const nx=[...PIDX].sort((a,b)=>b.upd-a.upd)[0];const rec=nx?await IDB.get(nx.id):newPatient();if(!nx)await IDB.put(rec);await switchPatient(rec)}
+    renderPPanel();toast('Pasien dihapus')});
+}
+function togglePPanel(on){const p=$('#ppanel');const show=on??p.style.display==='none';p.style.display=show?'block':'none';if(show){togglePanel(false);$('#pSearch').value='';renderPPanel();setTimeout(()=>$('#pSearch').focus(),50)}}
+async function createPatient(){const rec=newPatient();await IDB.put(rec);PIDX.push(idxOf(rec));await switchPatient(rec);togglePPanel(false);
+  window.scrollTo(0,0);toast('Pasien baru — isi identitasnya');setTimeout(()=>(CUR==='imr'?frm.name:document.querySelector('#g-pat input'))?.focus(),100)}
+
+/* ---- find / create patient for an opened file ---- */
+async function findOrCreate(pid,P){P=P||{};
+  if(pid){const r=await IDB.get(pid);if(r)return r}
+  const norm=s=>String(s||'').trim().toLowerCase();
+  let hit=P.rm&&PIDX.find(x=>norm(x.rm)&&norm(x.rm)===norm(P.rm));
+  if(!hit&&P.nama)hit=PIDX.find(x=>norm(x.nama)===norm(P.nama)&&(!x.rm||!P.rm));
+  if(hit)return await IDB.get(hit.id);
+  const rec=newPatient(clone(P));if(pid)rec.id=pid;rec.imr={reports:[],cur:null};return rec;
+}
+function mergeP(rec,P){if(!P)return;for(const[k,x]of Object.entries(P))if(x)rec.P[k]=x}
+function pFromImr(f){if(!f)return{};return{nama:f.name,rm:f.mrn,alamat:f.address,dob:f.dob,jk:f.gender==='Male'?'L':f.gender==='Female'?'P':''}}
+async function openPacked(o,fname){
+  const when=o.saved?new Date(o.saved).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'';
+  if(o.app==='rspatient'){const rec=o.rec;if(!rec?.id)throw new Error('nodata');
+    const ex=await IDB.get(rec.id);if(ex&&!confirm(`Data pasien "${rec.P?.nama||''}" sudah ada di browser ini.\nGanti dengan isi draft "${fname}"?`))return;
+    await IDB.put(rec);PIDX=PIDX.filter(x=>x.id!==rec.id);PIDX.push(idxOf(rec));await switchPatient(rec);toast('Draft pasien dibuka');return}
+  if(o.app==='imr'){
+    const P=o.P||pFromImr(o.f);const rec=await findOrCreate(o.pid,P);mergeP(rec,P);
+    const rep=o.rep?clone(o.rep):{id:uid(),type:o.f?.reportType||'INITIAL MEDICAL REPORT',date:o.f?.signDate||todayISO(),f:o.f,s:o.s};rep.upd=Date.now();
+    rec.imr=rec.imr||{reports:[]};const i=rec.imr.reports.findIndex(r=>r.id===rep.id);if(i>=0)rec.imr.reports[i]=rep;else rec.imr.reports.push(rep);rec.imr.cur=rep.id;
+    await IDB.put(rec);if(CUR!=='imr')CUR='imr';await switchPatient(rec);
+    $('#contBar').querySelectorAll('[data-rt]').forEach(b=>b.style.display='');
+    $('#contMsg').textContent=`Dimuat dari "${fname}" — ${TITLE_CASE(rep.type)}${when?' · dibuat '+when:''} · pasien ${rec.P.nama||''}. Untuk hari berikutnya klik "+ Daily hari ini".`;
+    $('#contBar').style.display='block';window.scrollTo({top:0});toast('Laporan dimuat');return}
+  if(o.app==='rsform'){if(!FMAP[o.fid])throw new Error('nodata');
+    const rec=await findOrCreate(o.pid,o.P);mergeP(rec,o.P);rec.gen=rec.gen||{};rec.gen[o.fid]=o.d||{};
+    if(!rec.imr?.reports?.length){const r=newReport('INITIAL MEDICAL REPORT',null,null);rec.imr={reports:[r],cur:r.id}}
+    await IDB.put(rec);CUR=o.fid;await switchPatient(rec);
+    const bar=gEl('div',{class:'card',style:'background:#fff8e6;border:1px solid #f0d48a;padding:12px 16px'});
+    bar.innerHTML=`<b>Dimuat dari "${esc(fname)}"</b>${when?' · dibuat '+when:''} · pasien ${esc(rec.P.nama||'')}. Perbarui isian yang berubah, lalu unduh lagi.`;
+    $('#viewGen').prepend(bar);toast('Laporan dimuat');return}
+  throw new Error('nodata');
+}
+
+/* ---- overrides of the save / open / new actions ---- */
+function draftName(){const s=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');return 'DRAFT_'+(s(PT.P.nama)||'PASIEN')+(PT.P.rm?'_'+s(PT.P.rm):'')}
+ACT.save=async()=>{if(CUR==='imr')imrPersist();else{PT.gen[GEN.fid]=GEN.v}await ptFlush();
+  download(new Blob([JSON.stringify({app:'rspatient',v:1,saved:new Date().toISOString(),rec:PT})],{type:'application/json'}),draftName()+'.json');toast('Draft pasien disimpan (semua form & laporan)')};
+IMR.new=()=>{if(!confirm('Kosongkan isian laporan ini? (Identitas pasien & laporan lain tetap)'))return;const rep=curRep();const t=rep.type;
+  restore(null);const r=frm.querySelector(`input[name=reportType][value="${t}"]`);if(r)r.checked=true;updateTitle();imrApplyP();imrPersist();window.scrollTo(0,0);toast('Isian laporan dikosongkan')};
+$('#fLoad').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=await readDataFromFile(f);await openPacked(o,f.name)}
+  catch(err){console.error(err);toast(err.message==='nodata'?'File ini tidak berisi data form (bukan dibuat dari form ini, atau dibuat dengan versi lama).':'File tidak bisa dibaca.')}};
+function packData(){const rep=curRep();return JSON.stringify({app:'imr',v:2,saved:new Date().toISOString(),pid:PT?.id,P:PT?.P,
+  rep:{id:rep?.id,type:reportTitle(),date:frm.signDate.value,f:getData(),s:state},f:getData(),s:state})}
+function fileBase(){const n=(getData().name||'PASIEN').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');return reportTitle().replace(/ /g,'_')+'_'+(n||'PASIEN')+(frm.signDate.value?'_'+frm.signDate.value:'')}
+function save(){clearTimeout(saveT);saveT=setTimeout(imrPersist,300)}
+function gSave(){if(!PT)return;PT.gen[GEN.fid]=GEN.v;PT.P=GEN.P;ptPersist()}
+function gLoadLocal(fid){return PT?.gen?.[fid]?clone(PT.gen[fid]):null}
+function genPack(){return JSON.stringify({app:'rsform',v:2,fid:GEN.fid,pid:PT?.id,saved:new Date().toISOString(),P:GEN.P,d:GEN.v})}
+
+/* ---- startup (with migration of the older single-draft storage) ---- */
+async function ptInit(){
+  const ok=await IDB.open();if(!ok)toast('Penyimpanan browser tidak tersedia — gunakan "Simpan draft" agar data tidak hilang.');
+  let all=[];try{all=await IDB.all()}catch(e){}
+  PIDX=all.map(idxOf);
+  if(!all.length){const rec=newPatient();
+    try{const o=JSON.parse(localStorage.getItem('imr-form-v1')||'null');if(o&&o.f){const rep=rec.imr.reports[0];rep.f=o.f;rep.s=o.s;rep.type=o.f.reportType||rep.type;rep.date=o.f.signDate||rep.date;Object.assign(rec.P,pFromImr(o.f))}
+      const gp=JSON.parse(localStorage.getItem('rsf-patient')||'null');if(gp)mergeP(rec,gp);
+      FORMS.forEach(f=>{const g=JSON.parse(localStorage.getItem('rsf-v-'+f.id)||'null');if(g)rec.gen[f.id]=g})}catch(e){}
+    await IDB.put(rec);PIDX=[idxOf(rec)];all=[rec]}
+  let pid=null;try{pid=localStorage.getItem(PCUR)}catch(e){}
+  const rec=(pid&&await IDB.get(pid))||await IDB.get([...PIDX].sort((a,b)=>b.upd-a.upd)[0].id);
+  let start='imr';try{start=localStorage.getItem(GCUR)||'imr'}catch(e){}if(start!=='imr'&&!FMAP[start])start='imr';CUR=start;
+  await switchPatient(rec);
+}
+window.addEventListener('beforeunload',()=>{if(ptT){ptFlush()}});
+
 buildPanel();
 $('#bForms').onclick=e=>{e.stopPropagation();togglePanel()};
 document.addEventListener('click',e=>{if(!e.target.closest('#fpanel,#bForms'))togglePanel(false)});
 $('#bNew').onclick=()=>ACT.new();$('#bSave').onclick=()=>ACT.save();$('#bPrint').onclick=()=>ACT.print();$('#bDocx').onclick=()=>ACT.docx();
-{let start='imr';try{start=localStorage.getItem(GCUR)||'imr'}catch(e){}if(start!=='imr'&&!FMAP[start])start='imr';setForm(start,{keepScroll:true})}
+$('#bPatient').onclick=e=>{e.stopPropagation();togglePPanel()};$('#pSearch').oninput=renderPPanel;$('#pNew').onclick=createPatient;
+document.addEventListener('click',e=>{if(!e.target.closest('#ppanel,#bPatient')&&$('#ppanel').style.display!=='none')togglePPanel(false)});
+ptInit();
 
 </script>
 </body>
