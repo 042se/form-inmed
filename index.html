@@ -232,7 +232,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
   <nav class="tabs" id="navImr">
     <a href="#s1">1. Identitas Pasien</a><a href="#s2">2. Payor & Benefit</a><a href="#s3">3. Anamnesis</a>
     <a href="#s4">Pemeriksaan Fisik</a><a href="#s5">Lampiran Lab & Radiologi</a><a href="#s6">Diagnosis</a>
-    <a href="#s7">Riwayat Terkait</a><a href="#s8">Terapi & Operasi</a><a href="#s9">Lain-lain & TTD</a>
+    <a href="#s7">Riwayat Terkait</a><a href="#s8">Terapi & Operasi</a><a href="#s9">Others & TTD</a>
   </nav>
   <nav class="tabs" id="navGen" style="display:none"></nav>
 </header>
@@ -367,7 +367,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
 <section class="card" id="s7"><h2><span class="n">i</span>Whether the complaint / diagnosis of patient related to</h2>
   <p class="hint">Default semua <b>No</b>. Klik <b>Yes</b> pada yang terkait.</p>
   <div class="chk" id="chk"></div>
-  <div class="grid" style="margin-top:10px"><label class="f wide">Lain-lain<input type="text" name="relOther" placeholder="Isi jika ada kondisi lain yang terkait"></label></div>
+  <div class="grid" style="margin-top:10px"><label class="f wide">Others<input type="text" name="relOther" placeholder="Fill in if another related condition applies"></label></div>
 </section>
 
 <section class="card" id="s8"><h2><span class="n">j–k</span>Treatment</h2>
@@ -730,7 +730,7 @@ function buildDocHTML(){
   const yn=x=>`${x.y?BOX_ON:BOX_OFF} Yes&nbsp;&nbsp;${x.y?BOX_OFF:BOX_ON} No`;
   out.push(full(`<div>i. Whether the complaint / diagnosis of patient related to :</div>
       <table class="chkt">${rows.map(r=>`<tr>${r.map(x=>`<td style="width:13%;white-space:nowrap${x.y?';font-weight:700':''}">${yn(x)}</td><td style="width:20.3%">${esc(x.n)}</td>`).join('')}${'<td></td><td></td>'.repeat(3-r.length)}</tr>`).join('')}
-      <tr><td colspan="6">Lain-lain : ${esc(d.relOther)||'……………………'}</td></tr></table>`));
+      <tr><td colspan="6">Others : ${esc(d.relOther)||'……………………'}</td></tr></table>`));
   out.push(half(`<span class="b">j. Treatment :</span>${pre(d.treatment)}`,`<span class="b">Infusion :</span>${pre(d.infusion)}`));
   out.push(half(`<span class="b">k. Injection :</span>${pre(d.injection)}`,`<span class="b">Oral :</span>${pre(d.oral)}`));
   out.push(full(`<div class="b">If the patient needs surgery :</div>
@@ -832,7 +832,7 @@ async function makeDocx(){
       if(x){cs.push(ic(`${x.y?BOX_ON:BOX_OFF} Yes  ${x.y?BOX_OFF:BOX_ON} No`,1250,{bold:x.y}));cs.push(ic(x.n,1850))}else{cs.push(ic('',1250));cs.push(ic('',1850))}}
     inner.push(new TableRow({children:cs}));
   }
-  inner.push(new TableRow({children:[new TableCell({borders:noB,columnSpan:6,children:[para(run('Lain-lain : '+(d.relOther||'……………………'),{size:18}))]})]}));
+  inner.push(new TableRow({children:[new TableCell({borders:noB,columnSpan:6,children:[para(run('Others : '+(d.relOther||'……………………'),{size:18}))]})]}));
   rows.push(full([para(run('i. Whether the complaint / diagnosis of patient related to :')),
     new Table({rows:inner,width:{size:9300,type:WidthType.DXA},columnWidths:[1250,1850,1250,1850,1250,1850],borders:{...noB,insideHorizontal:noB.top,insideVertical:noB.top}}),para(run(''))]));
   rows.push(half(multi('j. Treatment :',d.treatment),multi('Infusion :',d.infusion)));
