@@ -108,13 +108,25 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
 
 /* ---- generic forms ---- */
 .fsw{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d);font-weight:600}
-#fpanel{max-width:1100px;margin:0 auto 10px;padding:12px 16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-height:70vh;overflow:auto}
-#fpanel .fg{display:flex;flex-direction:column;gap:4px}
-#fpanel .fgt{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 4px}
-#fpanel button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
-#fpanel button small{color:var(--mut);font-size:11px}
-#fpanel button:hover{border-color:var(--teal)}
-#fpanel button.on{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d);font-weight:600}
+#fpanel{max-width:960px;margin:0 auto 10px;padding:10px 16px}
+.fpgrid{display:grid;grid-template-columns:300px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;max-height:72vh}
+.fpleft{display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);padding-right:10px;overflow:auto}
+#fpanel .fgt{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:8px;background:none;padding:10px 12px;cursor:pointer;font:inherit;font-weight:600;font-size:14px;color:var(--ink);text-align:left}
+#fpanel .fgt small{color:var(--mut);font-weight:400;font-size:12px;white-space:nowrap}
+#fpanel .fgt i{margin-left:auto;font-style:normal;color:var(--mut);font-size:18px;line-height:1}
+#fpanel .fgt:hover{background:var(--teal-l);color:var(--teal-d)}
+#fpanel .fgt.sel{background:var(--teal);color:#fff}#fpanel .fgt.sel small,#fpanel .fgt.sel i{color:#e6f5f4}
+#fpanel .fgt.cur span::after{content:' •';color:var(--teal)}#fpanel .fgt.sel.cur span::after{color:#fff}
+.fpright{overflow:auto;min-height:220px}
+.fphint{color:var(--mut);font-size:13px;padding:14px 6px}
+#fpanel .fgl{display:none}#fpanel .fgl.show{display:block}
+.fglt{font-weight:700;color:var(--teal-d);margin:4px 2px 10px}
+.fgli{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+#fpanel .fitem{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
+#fpanel .fitem small{color:var(--mut);font-size:11px}
+#fpanel .fitem:hover{border-color:var(--teal)}
+#fpanel .fitem.on{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d);font-weight:600}
+@media(max-width:700px){.fpgrid{grid-template-columns:1fr;max-height:80vh}.fpleft{border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px}}
 .flabel{font-size:12.5px;color:var(--mut);font-weight:500;margin-bottom:4px}
 .flabel.b{color:var(--ink);font-weight:600;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -151,13 +163,19 @@ textarea{resize:vertical;min-height:70px;line-height:1.45}
 .entries{display:flex;flex-direction:column;gap:12px;margin-bottom:10px}
 .entry{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfd}
 .soap{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.ilhead{display:grid;grid-template-columns:26px minmax(170px,1.2fr) 2fr 120px 34px;gap:8px;font-size:12px;color:var(--mut);font-weight:600;padding:0 2px 4px}
+.ilhead{display:grid;grid-template-columns:46px minmax(170px,1.2fr) 2fr 120px 34px;gap:8px;font-size:12px;color:var(--mut);font-weight:600;padding:0 2px 4px}
 .ilist{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
 .ilrow{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}
-.iltop{display:grid;grid-template-columns:26px minmax(170px,1.2fr) 2fr 120px 34px;gap:8px;align-items:center}
+.iltop{display:grid;grid-template-columns:46px minmax(170px,1.2fr) 2fr 120px 34px;gap:8px;align-items:center}
 .ilq{display:flex;align-items:center;gap:6px}.ilqty{width:70px!important}
 .ilextra{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0 2px 34px;padding-top:8px;border-top:1px dashed var(--line)}
-@media(max-width:760px){.ilhead{display:none}.iltop{grid-template-columns:26px 1fr 34px}.iltop>input,.iltop>.ilq{grid-column:2/3}.ilextra{margin-left:0}}
+@media(max-width:760px){.ilhead{display:none}.iltop{grid-template-columns:46px 1fr 34px}.iltop>input,.iltop>.ilq{grid-column:2/3}.ilextra{margin-left:0}}
+.nnw{display:flex;align-items:center;gap:4px}
+.dragh{cursor:grab;color:#9fb3b1;font-size:18px;line-height:1;padding:4px 2px;touch-action:none;user-select:none}
+.dragh:hover{color:var(--teal)}
+.sorting,.sorting *{cursor:grabbing!important;user-select:none}
+.dragging{box-shadow:0 6px 18px rgba(0,0,0,.18);border-color:var(--teal)!important;background:var(--teal-l)!important;position:relative;z-index:2}
+.nrow.dragging{border-radius:8px;padding:2px 4px}
 .nlist{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .nrow{display:flex;align-items:center;gap:8px}
 .nno{width:26px;text-align:right;font-weight:700;color:var(--teal-d)}
@@ -946,7 +964,7 @@ const ATAS=['Tidak Ada / No','Ada / Yes…'];
 
 const FORMS=[
 /* ---------------- 01A Bedah Trauma ---------------- */
-{id:'rm01a',group:'Asesmen Awal Medis RJ',code:'RM.01A.RJ.Rev 00',title:'ASESMEN AWAL MEDIS BEDAH TRAUMA',sub:'Initial Trauma Surgical Medicine Assessment',dt:true,
+{id:'rm01a',group:'Asesmen Awal Medis',code:'RM.01A.RJ.Rev 00',title:'ASESMEN AWAL MEDIS BEDAH TRAUMA',sub:'Initial Trauma Surgical Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,
   H('PEMERIKSAAN FISIK / PHYSICAL EXAMINATION'),
   COLS([[NOTE('TRAUMA SCORE'),
@@ -965,10 +983,10 @@ const FORMS=[
   T('lokasi_ket','Keterangan lokasi (opsional)'),
   ...FOOTER()]},
 /* ---------------- 01B Bedah Non Trauma ---------------- */
-{id:'rm01b',group:'Asesmen Awal Medis RJ',code:'RM.01B.RJ.Rev 00',title:'ASESMEN AWAL MEDIS BEDAH NON TRAUMA',sub:'Initial Non Trauma Surgical Medicine Assessment',dt:true,
+{id:'rm01b',group:'Asesmen Awal Medis',code:'RM.01B.RJ.Rev 00',title:'ASESMEN AWAL MEDIS BEDAH NON TRAUMA',sub:'Initial Non Trauma Surgical Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS BEDAH / SURGICAL STATUS'),A('status','Status bedah',6),...FOOTER()]},
 /* ---------------- 01C Obsgyn ---------------- */
-{id:'rm01c',group:'Asesmen Awal Medis RJ',code:'RM.01C.RJ.Rev 00',title:'ASESMEN AWAL MEDIS OBSTETRI & GYNECOLOGY',sub:'Initial Obstetrics & Gynecology Medicine Assessment',dt:true,
+{id:'rm01c',group:'Asesmen Awal Medis',code:'RM.01C.RJ.Rev 00',title:'ASESMEN AWAL MEDIS OBSTETRI & GYNECOLOGY',sub:'Initial Obstetrics & Gynecology Medicine Assessment',dt:true,
  body:[H('DATA SUBYEKTIF / SUBJECTIVE DATA'),A('keluhan','1. Keluhan utama / Chief Complaint',3),A('rps','2. Riwayat keluhan/penyakit saat ini / History of Present Illness',4),
   H('PENAPISAN MASALAH GENETIK / SCREENING FOR GENETIC PROBLEMS (Termasuk pasien, suami dan anggota keluarga / Including patient, husband, and family member)'),
   YNL('genetik','',['Usia Ibu diatas 35 tahun / Maternal age over 35 years','Penyakit Hematologi / Hematologic Diseases','Neural Tube Defect (Meningomyelocele, Spina Bifida, Anencephali)','Down Syndrome','Tay-Sachs','Muscular Distropia','Cistic Fibrosis','Huntington Chorea','Retardasi Mental / Mental Retardation','Kelainan Kromosom / Chromosome Disorders','Riwayat lahir cacat / Birth defect history','Riwayat Abortus pada Trimester satu & KJDR / History of Abortion in the First Trimester & KJDR','Riwayat Narkoba / Drug history','Lainnya / Others…'],{cols:2}),
@@ -1007,10 +1025,10 @@ const FORMS=[
   A('vt','Hasil VT',3),
   ...FOOTER()]},
 /* ---------------- 01D Interna ---------------- */
-{id:'rm01d',group:'Asesmen Awal Medis RJ',code:'RM.01D.RJ.Rev 00',title:'ASESMEN AWAL MEDIS INTERNA',sub:'Initial Internal Medicine Assessment',dt:true,
+{id:'rm01d',group:'Asesmen Awal Medis',code:'RM.01D.RJ.Rev 00',title:'ASESMEN AWAL MEDIS INTERNA',sub:'Initial Internal Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS INTERNIS'),COLS([[DRAW('thorax','Gambar','interna_thorax',{scale:1.8})],[A('status','Status internis',9)]],[35,65]),...FOOTER()]},
 /* ---------------- 01E Anak ---------------- */
-{id:'rm01e',group:'Asesmen Awal Medis RJ',code:'RM.01E.RJ.Rev 00',title:'ASESMEN AWAL MEDIS ANAK',sub:'Initial Pediatric Medicine Assessment',dt:true,
+{id:'rm01e',group:'Asesmen Awal Medis',code:'RM.01E.RJ.Rev 00',title:'ASESMEN AWAL MEDIS ANAK',sub:'Initial Pediatric Medicine Assessment',dt:true,
  variants:[{label:'Asesmen Awal',title:'ASESMEN AWAL MEDIS ANAK',sub:'Initial Pediatric Medicine Assessment'},{label:'Asesmen Ulang',title:'ASESMEN ULANG MEDIS ANAK',sub:'Pediatric Medicine Reassessment'}],
  body:[H('ANAMNESA'),A('keluhan','1. Keluhan Utama / Chief Complaint',3),
   C('imunisasi','2. Riwayat Imunisasi / History of Immunization',['Dasar / Basic — Belum lengkap / Not complete','Dasar / Basic — Lengkap / Complete','Tidak lengkap / Incomplete',{v:'Tambahan / Additional',x:''}]),
@@ -1020,7 +1038,7 @@ const FORMS=[
   A('rps','5. Riwayat Penyakit Sekarang / History of Present Illness',4),
   H('STATUS PEDIATRIC'),A('status','Status pediatric',5),...FOOTER()]},
 /* ---------------- 01G Jiwa ---------------- */
-{id:'rm01g',group:'Asesmen Awal Medis RJ',code:'RM.01G.RJ.Rev 00',title:'ASESMEN MEDIS JIWA',sub:'',dt:true,
+{id:'rm01g',group:'Asesmen Awal Medis',code:'RM.01G.RJ.Rev 00',title:'ASESMEN MEDIS JIWA',sub:'',dt:true,
  body:[H('ANAMNESA'),A('keluhan','1. Keluhan Utama',3),NOTE('2. Riwayat Penyakit Sekarang'),A('auto','Auto Anamnesis',4),A('hetero','Hetero Anamnesis',4),
   T('pencetus','Faktor Pencetus / Penyebab'),T('keluarga','Faktor Keluarga'),T('fungsi','Fungsi Kerja / Sosial'),
   R('napza','Riwayat NAPZA',['Tidak','Ada']),G([T('napza_lama','Lama Pemakaian'),T('napza_zat','Jenis Zat'),T('napza_cara','Cara Pemakaian'),T('napza_latar','Latar Belakang Pemakaian')],{label:'Jika ada:'}),
@@ -1028,7 +1046,7 @@ const FORMS=[
   H('STATUS PSIKIATRI'),T('kesan','Kesan Umum'),T('kesadaran','Kesadaran'),T('mood','Mood / Afek'),T('pikir','Proses Pikir'),T('cerap','Pencerapan'),T('intel','Intelegensi'),T('insting','Dorongan Insting'),T('psikomotor','Psikomotor'),
   ...FOOTER({id:true})]},
 /* ---------------- 01H Kardiologi ---------------- */
-{id:'rm01h',group:'Asesmen Awal Medis RJ',code:'RM.01H.RJ.Rev 00',title:'ASESMEN AWAL MEDIS KARDIOVASKULAR',sub:'Initial Cardiovascular Medicine Assessment',dt:true,
+{id:'rm01h',group:'Asesmen Awal Medis',code:'RM.01H.RJ.Rev 00',title:'ASESMEN AWAL MEDIS KARDIOVASKULAR',sub:'Initial Cardiovascular Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS KARDIOVASKULAR / CARDIOVASCULAR STATUS'),
   NOTE('Inspeksi / Inspection'),R('ins_iktus','Iktus Kordis / Apex Beat',['Normal',{v:'Melebar ke / Widened to',x:'Lokasi / Location'}]),
   R('ins_puls','Pulsasi / Pulsation',['Apex','Precordium','Epigastrium',LAIN]),
@@ -1045,7 +1063,7 @@ const FORMS=[
   C('radiasi','Murmur — Penjalaran / Radiation',['Axilla','Punggung / Back','Sekitarnya / Surround',LAIN]),
   ...FOOTER({penunjang:[NOTE('HASIL PEMERIKSAAN PENUNJANG / Diagnostic Test Results'),A('ecg','ECG',2),A('echo','Echo',2),A('lab','Lab',2),ATT('penunjangImg','Lampiran gambar (ECG / Echo / Lab)')]})]},
 /* ---------------- 01I Gigi ---------------- */
-{id:'rm01i',group:'Asesmen Awal Medis RJ',code:'RM.01I.RJ.Rev 00',title:'ASESMEN AWAL MEDIS GIGI DAN MULUT',sub:'Initial Dental and Oral Medicine Assessment',dt:true,alergi:true,
+{id:'rm01i',group:'Asesmen Awal Medis',code:'RM.01I.RJ.Rev 00',title:'ASESMEN AWAL MEDIS GIGI DAN MULUT',sub:'Initial Dental and Oral Medicine Assessment',dt:true,alergi:true,
  body:[H('ANAMNESA'),A('keluhan','1. Keluhan Utama / Chief Complaint',3),
   YNL('intra','2. Pemeriksaan Intraoral / Intraoral Examination',['Kemerahan / Redness','Perdarahan / Bleeding','Bengkak / Swelling','Sakit / Pain','Drug','Perkusi / Percussion','Resesi Gingiva / Gingival Recession','Karies / Caries'],{opts:['+','−'],cols:2}),
   YNL('extra_sim','3. Pemeriksaan Ekstraoral / Extraoral Examination',['Pipi / Cheek','Bibir / Lip'],{opts:['Simetris / Symmetrical','Asimetris / Asymmetrical']}),
@@ -1056,7 +1074,7 @@ const FORMS=[
   A('odonto_ket','Keterangan gigi (opsional)',2),
   ...FOOTER()]},
 /* ---------------- 01J Neurologi ---------------- */
-{id:'rm01j',group:'Asesmen Awal Medis RJ',code:'RM.01J.RJ.Rev 00',title:'ASESMEN AWAL MEDIS NEUROLOGI',sub:'Initial Neurology Medicine Assessment',dt:true,
+{id:'rm01j',group:'Asesmen Awal Medis',code:'RM.01J.RJ.Rev 00',title:'ASESMEN AWAL MEDIS NEUROLOGI',sub:'Initial Neurology Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS NEUROLOGI / NEUROLOGY STATUS'),
   T('skull','Skull (Inspeksi / Inspection, Palpasi / Palpation)'),T('vertebra','Korpus Vertebra / Vertebral Body'),
   C('meningeal','Tanda-tanda perangsangan selaput otak / Meningeal Signs',[{v:'Kaku Kuduk / Nuchal Rigidity',x:''},{v:"Kernig's sign",x:''},{v:'Brudzinski\'s "neck" sign',x:''},{v:'Brudzinski\'s "leg" sign',x:''},{v:'Lain-lain / Others',x:''}]),
@@ -1069,7 +1087,7 @@ const FORMS=[
   T('nyeri_saraf','Nyeri tekan saraf / Nerve Tenderness'),
   ...FOOTER()]},
 /* ---------------- 01K Kulit Kelamin ---------------- */
-{id:'rm01k',group:'Asesmen Awal Medis RJ',code:'RM.01K.RJ.Rev 00',title:'ASESMEN AWAL MEDIS KULIT & KELAMIN',sub:'Initial Dermatology & Venereology Medicine Assessment',dt:true,
+{id:'rm01k',group:'Asesmen Awal Medis',code:'RM.01K.RJ.Rev 00',title:'ASESMEN AWAL MEDIS KULIT & KELAMIN',sub:'Initial Dermatology & Venereology Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS DERMATOLOGI / DERMATOLOGY STATUS'),
   COLS([[A('lokalisasi','Lokalisasi / Localization (Jabarkan lokasi sesuai dengan regio anatomis / Specify the location according to anatomical region)',3),
     C('atopik','Stigmata Atopik / Stigmata of Atopy',['Pit. Alba','Ikhtiosis / Ichtyosis','Keratosis','Denie-Morgagni',LAIN]),
@@ -1080,7 +1098,7 @@ const FORMS=[
    [DRAW('efloresensi','Bentuk Kelainan Kulit (Eflorisensi / Efflorescence)','derma_body',{scale:1.3}),A('eflo_ket','Keterangan efloresensi',2)]],[50,50]),
   ...FOOTER()]},
 /* ---------------- 01L THT ---------------- */
-{id:'rm01l',group:'Asesmen Awal Medis RJ',code:'RM.01L.RJ.Rev 00',title:'ASESMEN AWAL MEDIS THT',sub:'Initial Ear Nose Throat Medicine Assessment',dt:true,
+{id:'rm01l',group:'Asesmen Awal Medis',code:'RM.01L.RJ.Rev 00',title:'ASESMEN AWAL MEDIS THT',sub:'Initial Ear Nose Throat Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('PEMERIKSAAN STATUS THT / ENT EXAMINATION STATUS'),
   COLS([[GRID('telinga','TELINGA / EAR',['Daun telinga / Auricle','Liang telinga / Ear Canal','Discharge','Membrana Timpani / Tympanic membrane','Tumor','Mastoid','Tes pendengaran — Berbisik / Whisper','Weber','Rinne','Schwabach'],['Kanan / Right','Kiri / Left'],{rowChk:true}),
          GRID('telinga_k','Kesan / Impression',['Sekret / Secretion','Tuli / Hearing loss','Tumor','Tinnitus','Sakit / Pain','Korpus Alienum','Vertigo','Lainnya / Others'],['Kanan / Right','Kiri / Left'],{rowChk:true})],
@@ -1091,7 +1109,7 @@ const FORMS=[
         [GRID('laring','LARING / LARYNX',['Epiglotis','Plika Vokalis / Vocal Fold','Aritenoid / Arytenoid','Rimaglotis / Rima Glottidis','Plika Ventrikuloris / Vestibular Fold','Endoskopi / Endoscopy'],['Keterangan'],{rowChk:true})]],[50,50]),
   ...FOOTER()]},
 /* ---------------- 01M Mata ---------------- */
-{id:'rm01m',group:'Asesmen Awal Medis RJ',code:'RM.01M.RJ.Rev 00',title:'ASESMEN AWAL MEDIS MATA',sub:'Initial Eye Medicine Assessment',dt:true,
+{id:'rm01m',group:'Asesmen Awal Medis',code:'RM.01M.RJ.Rev 00',title:'ASESMEN AWAL MEDIS MATA',sub:'Initial Eye Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS OPHTALMOLOGI'),
   GRID('visus','Visus Awal / Visual Acuity',['OD','OS'],['UCVA','BCVA']),
   GRID('kacamata','Kacamata / Eyeglasses',['OD','OS'],['Keterangan']),
@@ -1101,7 +1119,7 @@ const FORMS=[
   GRID('tio','Tekanan Intraokular / Intraocular Pressure',['Schiotz','Aplanasi / Applanation'],['OD (Kanan)','OS (Kiri)']),
   ...FOOTER()]},
 /* ---------------- 01N Urologi ---------------- */
-{id:'rm01n',group:'Asesmen Awal Medis RJ',code:'RM.01N.RJ.Rev 00',title:'ASESMEN AWAL MEDIS UROLOGI',sub:'Initial Urology Medicine Assessment',dt:true,
+{id:'rm01n',group:'Asesmen Awal Medis',code:'RM.01N.RJ.Rev 00',title:'ASESMEN AWAL MEDIS UROLOGI',sub:'Initial Urology Medicine Assessment',dt:true,
  body:[...ANAMNESA_STD,H('STATUS UROLOGI / UROLOGY STATUS'),A('status','Status urologi',6),...FOOTER()]},
 /* ---------------- Laporan Operasi ---------------- */
 {id:'rm04ok',group:'Kamar Operasi & Rawat Inap',code:'RM.04.OK.Rev 00',title:'LAPORAN OPERASI',sub:'Surgery Report',dt:false,
@@ -1127,7 +1145,7 @@ const FORMS=[
 {id:'rm0gri',group:'Kamar Operasi & Rawat Inap',code:'RM.0G.RI.Rev 00',title:'CATATAN PERKEMBANGAN TERINTEGRASI',sub:'Integrated Progress Notes',dt:false,
  body:[T('ruangan','Ruangan / Room',{ph:'cth. Sapphire 211 - Bed 1'}),{t:'entries',k:'notes'}]},
 /* ---------------- Form Administrasi IGD ---------------- */
-{id:'igdadm',group:'IGD',code:'',title:'FORM ADMINISTRASI IGD',sub:'',layout:'banner',dt:false,
+{id:'igdadm',group:'IGD',code:'',title:'FORM ADMINISTRASI IGD',label:'Form Administrasi IGD / Estimated Cost',sub:'',layout:'banner',dt:false,
  templates:[{label:'Rawat Inap 5 Hari',desc:'Dokter, Tindakan & Farmasi standar rawat inap 5 hari',data:{
    dokter:[{opt:'On Call · Teleconsult Spesialis',qty:'1'},{opt:'Consult · GP',qty:'1'},{opt:'Consult · Spesialis',qty:'1'},{opt:'Visit · GP',qty:'5'},{opt:'Visit · Spesialis',qty:'5'}],
    tindakan:[{opt:'Nursing Care'},{opt:'Infusion'},{opt:'Injeksi Obat'},{opt:'Hospitalization',hari:'5'}],
@@ -1364,6 +1382,25 @@ function drawUI(n){
 }
 
 /* ---------- special widgets ---------- */
+/* drag-to-reorder rows (mouse & touch) */
+function makeSortable(list,rowSel,getArr,done){
+  list.addEventListener('pointerdown',ev=>{const h=ev.target.closest('.dragh');if(!h||!list.contains(h))return;ev.preventDefault();
+    const row=h.closest(rowSel);[...list.querySelectorAll(':scope>'+rowSel)].forEach((r,i)=>r.dataset.oi=i);
+    row.classList.add('dragging');list.classList.add('sorting');let lastY=ev.clientY,raf=null;
+    const step=()=>{raf=null;const y=lastY;let moved=true;
+      while(moved){moved=false;const prev=row.previousElementSibling,next=row.nextElementSibling;
+        if(prev&&prev.matches(rowSel)){const r=prev.getBoundingClientRect();if(y<r.top+r.height/2){list.insertBefore(row,prev);moved=true;continue}}
+        if(next&&next.matches(rowSel)){const r=next.getBoundingClientRect();if(y>r.top+r.height/2){list.insertBefore(next,row);moved=true}}}
+      if(y<60)window.scrollBy(0,-14);else if(y>window.innerHeight-50)window.scrollBy(0,14)};
+    const move=e2=>{lastY=e2.clientY;if(!raf)raf=requestAnimationFrame(step)};
+    const up=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+      if(raf){cancelAnimationFrame(raf);step()}
+      row.classList.remove('dragging');list.classList.remove('sorting');
+      const order=[...list.querySelectorAll(':scope>'+rowSel)].map(r=>+r.dataset.oi);
+      if(order.some((o,i)=>o!==i)){const a=getArr();const copy=order.map(i=>a[i]);a.splice(0,a.length,...copy);done()}};
+    document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
+}
+const dragHandle=()=>{const s=gEl('span',{class:'dragh',title:'Seret untuk memindahkan'},'⠿');return s};
 function ilRows(n){let a=GEN.v[n.k];if(!Array.isArray(a))a=GEN.v[n.k]=[];
   const REN={'On Call · Consult GP':'Consult · GP','On Call · Consult Spesialis':'Consult · Spesialis'};
   for(let i=0;i<a.length;i++){if(typeof a[i]==='string')a[i]={text:a[i]};if(a[i]&&REN[a[i].opt])a[i].opt=REN[a[i].opt]}while(a.length<(n.min||1))a.push({});return a}
@@ -1379,7 +1416,7 @@ function itemlistUI(n){
   const hdr=gEl('div',{class:'ilhead'},'<span>No</span><span>Item</span><span>Isian / keterangan</span><span>Jumlah</span><span></span>');
   const render=()=>{t.innerHTML='';const arr=ilRows(n);arr.forEach((r,i)=>{
     const row=gEl('div',{class:'ilrow'});const top=gEl('div',{class:'iltop'});
-    top.append(gEl('span',{class:'nno'},String(i+1)));
+    top.append(gEl('span',{class:'nnw'},'').appendChild(dragHandle()).parentNode);top.lastChild.append(gEl('span',{class:'nno'},String(i+1)));
     const sel=gEl('select');const groups={};let html='<option value="">— pilih —</option>';
     n.opts.forEach(o=>{const lab=o.v.replace(/…$/,o.free?' (isian)':'');const opt=`<option value="${esc(o.v)}"${r.opt===o.v?' selected':''}>${esc(lab)}</option>`;
       if(o.g){(groups[o.g]=groups[o.g]||[]).push(opt)}else html+=opt});
@@ -1398,17 +1435,19 @@ function itemlistUI(n){
         if(fd.type==='select'&&/Lainnya/.test(r[fd.k]||'')){ex.append(fld(fd.label+' (isian)',inp('text',r[fd.k+'_x'],x=>r[fd.k+'_x']=x,'sebutkan…')))}});
       row.append(ex)}
     t.append(row)})};
+  makeSortable(t,'.ilrow',()=>ilRows(n),()=>{render();gChanged()});
   const add=gEl('button',{type:'button',class:'btn sm'},'+ Tambah baris');add.onclick=()=>{ilRows(n).push({});render();gChanged()};
   render();w.append(hdr,t,add);return w;
 }
 function numlistUI(n){
   const w=gEl('div',{class:'wide'});const t=gEl('div',{class:'nlist'});const labels=n.labels||[];
   const arr=()=>{let a=GEN.v[n.k];if(!Array.isArray(a))a=GEN.v[n.k]=[];while(a.length<(n.min||1))a.push('');return a};
-  const render=()=>{t.innerHTML='';arr().forEach((val,i)=>{const r=gEl('div',{class:'nrow'});r.append(gEl('span',{class:'nno'},String(i+1)));
+  const render=()=>{t.innerHTML='';arr().forEach((val,i)=>{const r=gEl('div',{class:'nrow'});r.append(dragHandle(),gEl('span',{class:'nno'},String(i+1)));
       if(labels[i])r.append(gEl('span',{class:'nlab'},esc(labels[i])));
       const ip=inp('text',val,x=>{arr()[i]=x},labels[i]?'':'');r.append(ip);
       if(i>=(n.min||1)){const b=gEl('button',{type:'button',class:'btn sm del'},'✕');b.title='Hapus baris';b.onclick=()=>{arr().splice(i,1);render();gChanged()};r.append(b)}
       t.append(r)})};
+  makeSortable(t,'.nrow',arr,()=>{render();gChanged()});
   const add=gEl('button',{type:'button',class:'btn sm'},'+ Tambah baris');add.onclick=()=>{arr().push('');render();gChanged();t.lastChild.querySelector('input').focus()};
   render();w.append(t,add);return w;
 }
@@ -1509,7 +1548,7 @@ function renderGen(){
   refreshComputed();updateGenTitle();
 }
 const niceTitle=t=>TITLE_CASE(t).replace(/\bTht\b/g,'THT').replace(/\bIgd\b/g,'IGD').replace(/\bDan\b/g,'dan');
-function updateGenTitle(){if(CUR==='imr')return;const t=niceTitle(gTitle());$('#brandTitle').textContent=t;document.title='Form '+t;$('#brandCode').textContent=curForm().code||''}
+function updateGenTitle(){if(CUR==='imr')return;const t=curForm().label||niceTitle(gTitle());$('#brandTitle').textContent=t;document.title=/^form\b/i.test(t)?t:'Form '+t;$('#brandCode').textContent=curForm().code||''}
 
 /* ===================== DOCUMENT MODEL ===================== */
 const run=(t,o={})=>({t:String(t??''),...o});
@@ -1731,12 +1770,21 @@ function setForm(fid,opts={}){
   if(!opts.keepScroll)window.scrollTo(0,0);
 }
 function buildPanel(){
-  const p=$('#fpanel');const groups=[['Laporan Medis Asuransi',[{id:'imr',code:'RM.15.Rev 00',title:'Initial / Daily / Final Medical Report'}]]];
-  const gm={};FORMS.forEach(f=>{(gm[f.group]=gm[f.group]||[]).push(f)});Object.entries(gm).forEach(e=>groups.push(e));
-  p.innerHTML=groups.map(([g,fs])=>`<div class="fg"><div class="fgt">${esc(g)}</div>${fs.map(f=>`<button type="button" data-fid="${f.id}"><span>${esc(f.id==='imr'?f.title:f.id==='mc'?'Medical Certificate / Fit to Fly':niceTitle(f.title))}</span><small>${esc(f.code||(f.group==='Surat'?'Surat':'Form '+f.group))}</small></button>`).join('')}</div>`).join('');
+  const p=$('#fpanel');const gm={};FORMS.forEach(f=>{(gm[f.group]=gm[f.group]||[]).push(f)});
+  const groups=[];if(gm['IGD'])groups.push(['IGD',gm['IGD']]);
+  groups.push(['Laporan Medis Asuransi',[{id:'imr',code:'RM.15.Rev 00',title:'Initial / Daily / Final Medical Report'}]]);
+  Object.entries(gm).forEach(([g,fs])=>{if(g!=='IGD')groups.push([g,fs])});
+  const item=f=>`<button type="button" class="fitem" data-fid="${f.id}"><span>${esc(f.label||(f.id==='imr'?f.title:f.id==='mc'?'Medical Certificate / Fit to Fly':niceTitle(f.title)))}</span><small>${esc(f.code||(f.group==='Surat'?'Surat':'Form '+f.group))}</small></button>`;
+  p.innerHTML=`<div class="fpgrid"><div class="fpleft">${groups.map(([g,fs],gi)=>`<button type="button" class="fgt" data-g="${gi}"><span>${esc(g)}</span><small>${fs.length} form</small><i>›</i></button>`).join('')}</div>
+    <div class="fpright"><div class="fphint">← Pilih kelompok form di sebelah kiri</div>${groups.map(([g,fs],gi)=>`<div class="fgl" data-g="${gi}"><div class="fglt">${esc(g)}</div><div class="fgli">${fs.map(item).join('')}</div></div>`).join('')}</div></div>`;
+  p.querySelectorAll('.fgt').forEach(h=>h.onclick=e=>{e.stopPropagation();pickGroup(h.dataset.g)});
   p.querySelectorAll('[data-fid]').forEach(b=>b.onclick=()=>{setForm(b.dataset.fid);togglePanel(false)});
 }
-function togglePanel(on){const p=$('#fpanel');p.style.display=(on??p.style.display==='none')?'grid':'none'}
+function pickGroup(g){const p=$('#fpanel');p.querySelectorAll('.fgt').forEach(x=>x.classList.toggle('sel',x.dataset.g===g));
+  p.querySelectorAll('.fgl').forEach(x=>x.classList.toggle('show',x.dataset.g===g));p.querySelector('.fphint').style.display=g==null?'':'none'}
+function togglePanel(on){const p=$('#fpanel');const show=on??p.style.display==='none';p.style.display=show?'block':'none';
+  if(show){pickGroup(null);p.querySelectorAll('.fgt').forEach(x=>x.classList.remove('cur'));const cur=p.querySelector(`.fitem[data-fid="${CUR}"]`);
+    if(cur){const g=cur.closest('.fgl').dataset.g;p.querySelector(`.fgt[data-g="${g}"]`).classList.add('cur')}}}
 const ACT={
   new(){if(CUR==='imr')return IMR.new();if(!confirm('Kosongkan isian form ini? (Identitas pasien tetap — bisa dikosongkan di kartu Identitas)'))return;GEN.v=gDefaults(curForm());gSave();renderGen();window.scrollTo(0,0);toast('Form dikosongkan')},
   save(){if(CUR==='imr')return IMR.save();download(new Blob([genPack()],{type:'application/json'}),genFileBase()+'.json');toast('Draft disimpan')},
