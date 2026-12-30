@@ -1148,7 +1148,7 @@ const FORMS=[
 {id:'igdadm',group:'IGD',code:'',title:'FORM ADMINISTRASI IGD',label:'Form Administrasi IGD / Estimated Cost',sub:'',layout:'banner',dt:false,
  templates:[{label:'Rawat Inap 5 Hari',desc:'Dokter, Tindakan & Farmasi standar rawat inap 5 hari',data:{
    dokter:[{opt:'On Call · Teleconsult Spesialis',qty:'1'},{opt:'Consult · GP',qty:'1'},{opt:'Consult · Spesialis',qty:'1'},{opt:'Visit · GP',qty:'5'},{opt:'Visit · Spesialis',qty:'5'}],
-   tindakan:[{opt:'Nursing Care'},{opt:'Infusion'},{opt:'Injeksi Obat'},{opt:'Hospitalization',hari:'5'}],
+   tindakan:[{opt:'Nursing Care'},{opt:'Infusion'},{opt:'Injeksi Obat'},{opt:'Hospitalization',qty:'5'}],
    farmasi:[{opt:'Infus Set',qty:'1'},{opt:'Abocath',qty:'2'},{opt:'Spuit',qty:'5'},{opt:'Leukomed / Hipafix',qty:'3'},{opt:'3 Way',qty:'1'}]}}],
  defaults:{unit:'IGD',tglMasuk:'TODAY',penjamin:'Umum',alat:['','','','','',''],o2:[{}]},
  body:[COLS([[T('unit','Unit'),T('drJaga','Dokter Jaga'),T('perawat','Perawat'),D('tglMasuk','Tgl Masuk'),TM('jamMasuk','Jam Masuk'),D('tglKeluar','Tgl Keluar'),TM('jamKeluar','Jam Keluar'),
@@ -1158,7 +1158,7 @@ const FORMS=[
     {v:'On Call · Teleconsult GP',g:'On Call'},{v:'On Call · Teleconsult Spesialis',g:'On Call'},{v:'Consult · GP',g:'Consult'},{v:'Consult · Spesialis',g:'Consult'},
     {v:'Visit · GP',g:'Visit'},{v:'Visit · Spesialis',g:'Visit'}]},
   H('TINDAKAN',{center:true}),{t:'itemlist',k:'tindakan',min:6,ph:'Keterangan',opts:[
-    {v:'Nursing Care'},{v:'Hospitalization',f:[{k:'hari',label:'Lama',type:'number',u:'hari'}]},{v:'Injeksi Obat'},{v:'Infusion'},
+    {v:'Nursing Care'},{v:'Hospitalization',unit:'hari',qtyLabel:'Lama'},{v:'Injeksi Obat'},{v:'Infusion'},
     {v:'Persiapan OK',f:[{k:'jenisOk',label:'Jenis OK',type:'select',opts:['OK Gigi','OK Bedah Umum','OK Ortho','OK Bedah Saraf','Lainnya…']},
       {k:'jenisTindakan',label:'Jenis tindakan',type:'text'},{k:'kategori',label:'Kategori',type:'select',opts:['Ringan','Sedang','Berat','Khusus']},{k:'kriteria',label:'Kriteria',type:'select',opts:['Cito','Elektif']}]},
     {v:'Lainnya…',free:true}]},
@@ -1403,7 +1403,7 @@ function makeSortable(list,rowSel,getArr,done){
 const dragHandle=()=>{const s=gEl('span',{class:'dragh',title:'Seret untuk memindahkan'},'⠿');return s};
 function ilRows(n){let a=GEN.v[n.k];if(!Array.isArray(a))a=GEN.v[n.k]=[];
   const REN={'On Call · Consult GP':'Consult · GP','On Call · Consult Spesialis':'Consult · Spesialis'};
-  for(let i=0;i<a.length;i++){if(typeof a[i]==='string')a[i]={text:a[i]};if(a[i]&&REN[a[i].opt])a[i].opt=REN[a[i].opt]}while(a.length<(n.min||1))a.push({});return a}
+  for(let i=0;i<a.length;i++){if(typeof a[i]==='string')a[i]={text:a[i]};if(a[i]&&REN[a[i].opt])a[i].opt=REN[a[i].opt];if(a[i]&&a[i].opt==='Hospitalization'&&a[i].hari){a[i].qty=a[i].hari;delete a[i].hari}}while(a.length<(n.min||1))a.push({});return a}
 const ilOpt=(n,v)=>n.opts.find(o=>o.v===v);
 function ilDesc(n,r){// text for the document
   const o=ilOpt(n,r.opt);const parts=[];
@@ -1424,8 +1424,8 @@ function itemlistUI(n){
     sel.innerHTML=html;sel.onchange=()=>{r.opt=sel.value;render();gChanged()};
     const o=ilOpt(n,r.opt);
     const tx=inp('text',r.text,x=>r.text=x,o&&o.free?'Tulis nama item…':(n.ph||'Keterangan'));
-    const q=inp('number',r.qty,x=>r.qty=x,'1');q.min='0';q.className='ilqty';
-    top.append(sel,tx,gEl('span',{class:'ilq'}).appendChild(q).parentNode);top.lastChild.append(gEl('span',{class:'unit'},n.unit||'kali'));
+    const q=inp('number',r.qty,x=>r.qty=x,'1');q.min='0';q.className='ilqty';if(o&&o.qtyLabel)q.title=o.qtyLabel;
+    top.append(sel,tx,gEl('span',{class:'ilq'}).appendChild(q).parentNode);top.lastChild.append(gEl('span',{class:'unit'},(o&&o.unit)||n.unit||'kali'));
     const del=gEl('button',{type:'button',class:'btn sm del'},'✕');del.title='Hapus baris';del.onclick=()=>{arr.splice(i,1);render();gChanged()};
     if(i<(n.min||1)){del.style.visibility='hidden'}top.append(del);row.append(top);
     if(o&&o.f){const ex=gEl('div',{class:'ilextra'});o.f.forEach(fd=>{let el;
@@ -1625,7 +1625,7 @@ async function genBlocks(){
     if(n.t==='h'){flush();B.push({sec:true,cells:[{w:100,items:[PP(n.center?[run(n.label,{b:true,u:true})]:lbl(n.label,true),{al:n.center?'c':undefined,kn:1})]}]});continue}
     if(n.t==='itemlist'){flush();const a=ilRows(n);const W=[8,74,18];
       B.push({cells:[{w:W[0],items:[PP(run('No',{b:true}),{al:'c',sm:1})]},{w:W[1],items:[PP(run('Item / Keterangan',{b:true}),{sm:1})]},{w:W[2],items:[PP(run('Jumlah',{b:true}),{al:'c',sm:1})]}]});
-      a.forEach((r,i)=>B.push({cells:[{w:W[0],items:[PP(run(String(i+1),{b:true}),{al:'c'})]},{w:W[1],items:[PP(run(ilDesc(n,r)||' '))]},{w:W[2],items:[PP(run(r.qty?r.qty+' '+(n.unit||'kali'):' '),{al:'c'})]}]}));continue}
+      a.forEach((r,i)=>B.push({cells:[{w:W[0],items:[PP(run(String(i+1),{b:true}),{al:'c'})]},{w:W[1],items:[PP(run(ilDesc(n,r)||' '))]},{w:W[2],items:[PP(run(r.qty?r.qty+' '+((ilOpt(n,r.opt)||{}).unit||n.unit||'kali'):' '),{al:'c'})]}]}));continue}
     if(n.t==='numlist'){flush();const a=v[n.k]||[];const labels=n.labels||[];const cnt=Math.max(a.length,n.min||1);
       for(let i=0;i<cnt;i++)B.push({cells:[{w:22,items:[PP(run(String(i+1),{b:true}),{al:'r'})]},{w:78,items:[PP(labels[i]?[run(labels[i]+(a[i]?' : ':'')),run(a[i]||'')]:[run(a[i]||' ')])]}]});continue}
     if(n.t==='o2'){flush();const a=(v[n.k]||[]).slice(0,n.max||5);while(a.length<(n.max||5))a.push({});const lw=22,cw=78/a.length;
